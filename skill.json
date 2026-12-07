@@ -1,0 +1,39 @@
+{
+  "id": "cs2-wanmei",
+  "name": "完美电竞 CS2 赛事查询",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "category": "query",
+  "entry": "index.js",
+  "description": "从完美电竞 CS 赛事数据中心查询已结束比赛的系列赛比分、可选地图小分和未来赛程，支持按北京时间日期、战队或赛事查询。",
+  "author": "本地自建",
+  "enabledByDefault": false,
+  "permissions": ["web_fetch"],
+  "settings": {
+    "timeoutMs": 12000,
+    "maxResults": 8
+  },
+  "configSchema": {
+    "timeoutMs": {
+      "type": "number",
+      "label": "单次请求超时（毫秒）",
+      "description": "默认 12000，可设为 1000 至 30000。"
+    },
+    "maxResults": {
+      "type": "number",
+      "label": "最多返回场次",
+      "description": "默认 8 场，可设为 1 至 20。"
+    }
+  },
+  "prompt": {
+    "sections": [
+      {
+        "id": "cs2-wanmei-guide",
+        "title": "完美电竞 CS2 赛事查询",
+        "priority": 45,
+        "content": "用户查询完美电竞 CS2 赛事或一般 CS2 比赛数据时，可用 cs2-wanmei__recent_results 查已结束赛果，用 cs2-wanmei__recent_schedule 查未来赛程。按北京时间将昨天、明天和其它明确日期转为 YYYY-MM-DD，通过 startDate 和可选 endDate 传入。用户给出战队或赛事时传 teams 或 event。用户要求地图比分时传 withMaps=true。赛果给出最终大比分，赛程给出开赛时间、双方和赛事。沿用官网的待定信息、缺失比分和查询失败提示，并附上相关官网链接。"
+      }
+    ]
+  },
+  "kind": "skill"
+}
