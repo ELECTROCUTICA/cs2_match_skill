@@ -1,11 +1,11 @@
 {
   "id": "cs2-wanmei",
   "name": "完美电竞 CS2 赛事查询",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "apiVersion": 1,
   "category": "query",
   "entry": "index.js",
-  "description": "从完美电竞 CS 赛事数据中心查询已结束比赛的系列赛比分、可选地图小分和未来赛程，支持按北京时间日期、战队或赛事查询。",
+  "description": "从完美电竞 CS 赛事数据中心查询 CS2 赛果和未来赛程、战队当前阵容，以及已结束比赛全体选手的 K–D、ADR、KAST 和 Rating。",
   "author": "本地自建",
   "enabledByDefault": false,
   "permissions": ["web_fetch"],
@@ -31,7 +31,7 @@
         "id": "cs2-wanmei-guide",
         "title": "完美电竞 CS2 赛事查询",
         "priority": 45,
-        "content": "用户查询完美电竞 CS2 赛事或一般 CS2 比赛数据时，可用 cs2-wanmei__recent_results 查已结束赛果，用 cs2-wanmei__recent_schedule 查未来赛程。按北京时间将昨天、明天和其它明确日期转为 YYYY-MM-DD，通过 startDate 和可选 endDate 传入。用户给出战队或赛事时传 teams 或 event。用户要求地图比分时传 withMaps=true。赛果给出最终大比分，赛程给出开赛时间、双方和赛事。沿用官网的待定信息、缺失比分和查询失败提示，并附上相关官网链接。"
+        "content": "用 cs2-wanmei__recent_results 查已结束赛果，用 cs2-wanmei__recent_schedule 查未来赛程。日期按北京时间转成 YYYY-MM-DD，通过 startDate 和可选 endDate 传入。可用 teams 或 event 筛选。用户要求地图小分时给赛果工具传 withMaps=true。查询战队当前阵容用 cs2-wanmei__team_roster，传 team，或把官网战队详情页链接传给 teamId。查询一场已结束比赛的全体选手数据用 cs2-wanmei__match_player_stats。优先给 matchId 传官网比赛链接或编号，也可按日期、交手双方（teams 内用逗号分隔）和赛事定位。找到多场时先请用户指定场次。默认展示官网整场总览，要逐图数据则传 withMaps=true。发送选手数据时，逐行照发工具返回的纯文本数据块，保留队名、选手 | K-D | ADR | KAST | Rating 表头、列分隔符和所有换行。每位选手单独一行，较长时在队伍或地图之间拆分消息。沿用官网的待定、缺项和查询失败提示，并附上相关官网链接。"
       }
     ]
   },
